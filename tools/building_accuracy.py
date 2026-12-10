@@ -71,6 +71,7 @@ NULL_DRAWS = 20        # chance-baseline draws
 NULL_SHIFT_M = (100.0, 400.0)   # area baseline: shift length, uniform in this range, random direction
 SEED = 20261211        # one seed for every random draw, so a rerun gives the same intervals
 CI = (2.5, 97.5)       # percentiles of a 95 % interval
+CSV_DECIMALS = 6       # stored precision: a page rounding to 0.1 % must not round an already rounded number
 KINDS = ("tp", "fp", "fn")
 POLYGON_TYPES = (3, 6)  # shapely geometry type ids of Polygon and MultiPolygon
 CSV_FIELDS = ["run", "model", "imagery", "gsd_m", "unit", "n_units", "area_km2", "size_class", "n_reference", "tp",
@@ -412,7 +413,7 @@ def rows_of(run, unit, ids, counts, areas, ignored, region_km2, null, rng):
                "null_precision": np.nanmean(nul[:, 0, k]), "null_recall": np.nanmean(nul[:, 1, k]),
                "null_f1": np.nanmean(nul[:, 2, k]), "null_f1_max": np.nanmax(nul[:, 2, k]),
                "null_pixel_iou": np.nanmean(nul_iou) if name == ALL else ""}
-        out.append({k2: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v) for k2, v in row.items()})
+        out.append({k2: (round(float(v), CSV_DECIMALS) if isinstance(v, (float, np.floating)) else v) for k2, v in row.items()})
     return out
 
 
