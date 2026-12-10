@@ -1,0 +1,50 @@
+{
+  "about": "Runs scored by tools/building_accuracy.py for docs/results.md. Paths are relative to --data-root, the project's Haninge results folder (not published: it holds the municipality's base-map geometry and the aerial imagery's model outputs).",
+  "reference": "07_studies/accuracy_public/reference_2024.gpkg",
+  "runs": [
+    {
+      "name": "unet_ortho_0.5m",
+      "kind": "tiles",
+      "model": "U-Net, ResNet-34 encoder, trained from scratch",
+      "imagery": "Aerial orthophoto 2024, RGB + near-infrared, 0.08 m averaged to 0.5 m",
+      "gsd_m": 0.5,
+      "rasters": "06_detections/score_rasters/ortho_cnn_0p5m"
+    },
+    {
+      "name": "unet_ortho_3.5m",
+      "kind": "tiles",
+      "model": "U-Net, ResNet-34 encoder, trained from scratch",
+      "imagery": "Aerial orthophoto 2024, RGB + near-infrared, averaged to 3.5 m (a stand-in for PlanetScope)",
+      "gsd_m": 3.5,
+      "rasters": "06_detections/score_rasters/planet_proxy_3p5m"
+    },
+    {
+      "name": "unet_planetscope_3.5m",
+      "kind": "tiles",
+      "model": "The 3.5 m U-Net above, unchanged; image radiometry matched to its input on training tiles",
+      "imagery": "PlanetScope satellite image 2026-07-17, 4 bands, on the 3.5 m grid",
+      "gsd_m": 3.5,
+      "rasters": "06_detections/score_rasters/planetscope_cnn_3p5m"
+    },
+    {
+      "name": "sam3_hermanstorp",
+      "kind": "area",
+      "model": "SAM 3 (facebook/sam3), text prompt 'building', no training",
+      "imagery": "Aerial orthophoto 2024, RGB, 0.08 m",
+      "gsd_m": 0.08,
+      "outlines": "_tests/missing_buildings/hermanstorp/sam_2024.gpkg",
+      "area": "07_studies/accuracy_public/sam_area.gpkg",
+      "test_tiles_of": "06_detections/score_rasters/ortho_cnn_0p5m"
+    },
+    {
+      "name": "unet_ortho_0.5m_hermanstorp",
+      "kind": "area",
+      "model": "U-Net, ResNet-34 encoder, trained from scratch",
+      "imagery": "Aerial orthophoto 2024, RGB + near-infrared, 0.08 m averaged to 0.5 m",
+      "gsd_m": 0.5,
+      "rasters": "06_detections/score_rasters/ortho_cnn_0p5m",
+      "area": "07_studies/accuracy_public/sam_area.gpkg",
+      "test_tiles_of": "06_detections/score_rasters/ortho_cnn_0p5m"
+    }
+  ]
+}
