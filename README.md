@@ -68,7 +68,7 @@ archipelago. Sundbyberg municipality tests how well the method carries over to a
 | [Method](docs/method.md) | How places are flagged and checked |
 | [Data](docs/data.md) | Which satellite and reference data are used |
 | [Data accounts](docs/accounts.md) | How to get the Planet API key and the Copernicus and Earthdata accounts the downloads need |
-| [Results](docs/results.md) | What has been measured, and how it is counted |
+| [Results](docs/results.md) | What has been measured, and how it is counted: the change-detection headline, and building-recognition accuracy (precision, recall, F1, IoU with 95 % intervals) on held-out tiles in Haninge |
 
 ## Partners and funding
 
